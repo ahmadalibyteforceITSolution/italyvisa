@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>WhatsApp Number Manager — All Websites</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --green: #164a32;
+        --green-dark: #0f3523;
+        --gold: #d4af37;
+        --bg: #f4f7f5;
+        --card: #ffffff;
+        --text: #15251e;
+        --muted: #5a6f64;
+        --border: #dce5e0;
+        --ok-bg: #e7f6ee;
+        --ok-text: #136f41;
+        --err-bg: #fdecec;
+        --err-text: #b42318;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .header {
+        background: linear-gradient(135deg, var(--green-dark), var(--green));
+        color: #fff;
+        padding: 22px 20px;
+        border-bottom: 3px solid var(--gold);
+      }
+      .header-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .header p {
+        margin: 4px 0 0;
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.82);
+      }
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .back-link {
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 600;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 10px;
+        transition: background 0.15s;
+      }
+      .back-link:hover {
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .logout-btn {
+        background: rgba(212, 175, 55, 0.18);
+        color: #fff;
+        border: 1px solid rgba(212, 175, 55, 0.6);
+        border-radius: 10px;
+        padding: 8px 14px;
+        font: inherit;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .logout-btn:hover {
+        background: rgba(212, 175, 55, 0.3);
+      }
+      .login-wrap {
+        max-width: 420px;
+        margin: 60px auto;
+        padding: 0 20px;
+      }
+      .login-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--gold);
+        border-radius: 18px;
+        padding: 28px 24px;
+        box-shadow: 0 12px 32px rgba(15, 53, 35, 0.08);
+      }
+      .login-card h2 {
+        margin: 0 0 6px;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--green-dark);
+      }
+      .login-card p {
+        margin: 0 0 20px;
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+      .field {
+        margin-bottom: 14px;
+      }
+      .container {
+        max-width: 960px;
+        margin: 28px auto 60px;
+        padding: 0 20px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 6px 24px rgba(15, 53, 35, 0.05);
+        margin-bottom: 20px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+      .card-title {
+        margin: 0;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: var(--green-dark);
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #edf3ef;
+        color: var(--green);
+      }
+      .badge.ok {
+        background: var(--ok-bg);
+        color: var(--ok-text);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+      label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        font: inherit;
+        font-size: 0.98rem;
+        font-weight: 600;
+        color: var(--text);
+        outline: none;
+        transition: border-color 0.15s;
+      }
+      input:focus {
+        border-color: var(--green);
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .btn {
+        border: none;
+        border-radius: 10px;
+        padding: 11px 18px;
+        font: inherit;
+        font-size: 0.9rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: opacity 0.15s, transform 0.1s;
+      }
+      .btn:active {
+        transform: scale(0.99);
+      }
+      .btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .btn-primary {
+        background: var(--green);
+        color: #fff;
+      }
+      .btn-gold {
+        background: var(--gold);
+        color: #16241c;
+      }
+      .btn-outline {
+        background: #fff;
+        color: var(--green);
+        border: 1.5px solid var(--border);
+      }
+      .meta {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin: 10px 0 14px;
+        line-height: 1.5;
+      }
+      .meta code {
+        background: #f0f4f2;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        color: var(--green-dark);
+      }
+      .status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        display: none;
+      }
+      .status.show {
+        display: block;
+      }
+      .status.ok {
+        background: var(--ok-bg);
+        color: var(--ok-text);
+      }
+      .status.err {
+        background: var(--err-bg);
+        color: var(--err-text);
+      }
+      .status.info {
+        background: #eef4ff;
+        color: #1d4ed8;
+      }
+      .actions-bar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .bulk-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div>
+          <h1>WhatsApp Number Manager</h1>
+          <p>Edit and update the WhatsApp number for all 3 websites</p>
+        </div>
+        <div class="header-actions">
+          <button type="button" id="logoutBtn" class="logout-btn hidden">Logout</button>
+          <a href="./" class="back-link">&larr; Back to Website</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Admin Login Gate -->
+    <section id="loginGate" class="login-wrap">
+      <div class="login-card">
+        <h2>Admin Login</h2>
+        <p>Sign in to edit and update WhatsApp numbers for all 3 websites.</p>
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="loginUser">Username</label>
+            <input type="text" id="loginUser" placeholder="Enter username" required autofocus />
+          </div>
+          <div class="field">
+            <label for="loginPass">Password</label>
+            <input type="password" id="loginPass" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 6px">
+            Sign In
+          </button>
+          <div class="status" id="loginStatus"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Only Edit & Update Dashboard -->
+    <main id="adminApp" class="container hidden">
+      <div class="grid">
+        <!-- Website 1 -->
+        <section class="card" id="card-site1">
+          <div class="card-head">
+            <h2 class="card-title">Website 1 (visaconsultancy)</h2>
+            <span class="badge" id="badge-site1">Loading...</span>
+          </div>
+          <label for="input-site1">WhatsApp Number</label>
+          <input type="text" id="input-site1" placeholder="+1 581 598 0128" />
+          <div class="meta">
+            WhatsApp Link: <code id="preview-site1">https://wa.me/...</code>
+          </div>
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary" id="save-site1">Update Number</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="test-site1">Test Link</a>
+          </div>
+          <div class="status" id="status-site1"></div>
+        </section>
+
+        <!-- Website 2 -->
+        <section class="card" id="card-site2">
+          <div class="card-head">
+            <h2 class="card-title">Website 2 (visa)</h2>
+            <span class="badge" id="badge-site2">Loading...</span>
+          </div>
+          <label for="input-site2">WhatsApp Number</label>
+          <input type="text" id="input-site2" placeholder="+1 639 952 6844" />
+          <div class="meta">
+            WhatsApp Link: <code id="preview-site2">https://wa.me/...</code>
+          </div>
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary" id="save-site2">Update Number</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="test-site2">Test Link</a>
+          </div>
+          <div class="status" id="status-site2"></div>
+        </section>
+
+        <!-- Website 3 -->
+        <section class="card" id="card-site3">
+          <div class="card-head">
+            <h2 class="card-title">Website 3 (italyvisa)</h2>
+            <span class="badge" id="badge-site3">Loading...</span>
+          </div>
+          <label for="input-site3">WhatsApp Number</label>
+          <input type="text" id="input-site3" placeholder="+39 330 028 6185" />
+          <div class="meta">
+            WhatsApp Link: <code id="preview-site3">https://wa.me/...</code>
+          </div>
+          <div class="actions-bar">
+            <button type="button" class="btn btn-primary" id="save-site3">Update Number</button>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="test-site3">Test Link</a>
+          </div>
+          <div class="status" id="status-site3"></div>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="bulk-bar">
+          <div>
+            <h2 class="card-title" style="margin-bottom: 4px">Update All 3 Websites</h2>
+            <span style="font-size: 0.85rem; color: var(--muted)">
+              Updates go live automatically on all 3 websites in ~15&ndash;20 seconds.
+            </span>
+          </div>
+          <div class="row">
+            <button type="button" id="reloadBothBtn" class="btn btn-outline">Refresh</button>
+            <button type="button" id="saveBothBtn" class="btn btn-gold">Update All 3</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const AUTH_KEY = "efc_whatsapp_admin_session";
+      const AUTH_HASH = "25aebb40175d155dab074444f147ab9a9b47f9f2ae4040d3b1740e2b126d284f";
+
+      const SITES = [
+        {
+          id: "site1",
+          owner: "ahmadalibyteforceITSolution",
+          repo: "visaconsultancy",
+          siteName: "Eden Food Company (Website 1 - visaconsultancy)",
+          fallbackDisplay: "+1 581 598 0128",
+        },
+        {
+          id: "site2",
+          owner: "ahmadalibyteforceITSolution",
+          repo: "visa",
+          siteName: "Eden Food Company (Website 2 - visa)",
+          fallbackDisplay: "+1 639 952 6844",
+        },
+        {
+          id: "site3",
+          owner: "ahmadalibyteforceITSolution",
+          repo: "italyvisa",
+          siteName: "Eden Food Company (Website 3 - italyvisa)",
+          fallbackDisplay: "+39 330 028 6185",
+        },
+      ];
+
+      const loginGate = document.getElementById("loginGate");
+      const adminApp = document.getElementById("adminApp");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const loginForm = document.getElementById("loginForm");
+      const loginStatus = document.getElementById("loginStatus");
+
+      async function sha256Hex(text) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+        return Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, "0"))
+          .join("");
+      }
+
+      function unlockAdmin() {
+        loginGate.classList.add("hidden");
+        adminApp.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        SITES.forEach(loadSiteConfig);
+      }
+
+      function lockAdmin() {
+        sessionStorage.removeItem(AUTH_KEY);
+        adminApp.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        loginGate.classList.remove("hidden");
+        document.getElementById("loginPass").value = "";
+      }
+
+      loginForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const user = document.getElementById("loginUser").value.trim().toLowerCase();
+        const pass = document.getElementById("loginPass").value;
+        loginStatus.className = "status";
+        try {
+          const digest = await sha256Hex(`${user}:${pass}`);
+          if (digest === AUTH_HASH) {
+            sessionStorage.setItem(AUTH_KEY, AUTH_HASH);
+            unlockAdmin();
+          } else {
+            loginStatus.className = "status show err";
+            loginStatus.textContent = "Invalid username or password.";
+          }
+        } catch {
+          loginStatus.className = "status show err";
+          loginStatus.textContent = "Login requires HTTPS or localhost.";
+        }
+      });
+
+      logoutBtn.addEventListener("click", lockAdmin);
+
+      function formatDisplayNumber(raw) {
+        const trimmed = String(raw || "").trim();
+        const digits = trimmed.replace(/\D/g, "");
+        if (!digits) return { display: "", digits: "" };
+        if (digits.length === 11 && digits.startsWith("1") && !trimmed.includes(" ")) {
+          return {
+            display: `+1 ${digits.slice(1, 4)} ${digits.slice(4, 7)} ${digits.slice(7)}`,
+            digits,
+          };
+        }
+        return {
+          display: trimmed.startsWith("+") ? trimmed : `+${trimmed}`,
+          digits,
+        };
+      }
+
+      function updatePreview(siteId) {
+        const input = document.getElementById(`input-${siteId}`);
+        const preview = document.getElementById(`preview-${siteId}`);
+        const testLink = document.getElementById(`test-${siteId}`);
+        const { digits } = formatDisplayNumber(input.value);
+        const url = digits ? `https://wa.me/${digits}` : "Enter a valid number";
+        preview.textContent = url;
+        testLink.href = digits ? url : "#";
+      }
+
+      function setStatus(siteId, type, message) {
+        const el = document.getElementById(`status-${siteId}`);
+        el.className = `status show ${type}`;
+        el.textContent = message;
+      }
+
+      function clearStatus(siteId) {
+        const el = document.getElementById(`status-${siteId}`);
+        el.className = "status";
+        el.textContent = "";
+      }
+
+      async function loadSiteConfig(site) {
+        const badge = document.getElementById(`badge-${site.id}`);
+        const input = document.getElementById(`input-${site.id}`);
+        badge.textContent = "Loading...";
+        badge.className = "badge";
+
+        try {
+          const url = `https://api.github.com/repos/${site.owner}/${site.repo}/contents/config.json?ref=main&t=${Date.now()}`;
+          const res = await fetch(url, {
+            headers: { Accept: "application/vnd.github+json" },
+            cache: "no-store",
+          });
+          if (res.ok) {
+            const data = await res.json();
+            const decoded = JSON.parse(atob(data.content.replace(/\n/g, "")));
+            input.value = decoded.whatsappDisplay || site.fallbackDisplay;
+            badge.textContent = "Live";
+            badge.className = "badge ok";
+          } else {
+            input.value = site.fallbackDisplay;
+            badge.textContent = "Default";
+          }
+        } catch {
+          input.value = site.fallbackDisplay;
+          badge.textContent = "Offline";
+        }
+        updatePreview(site.id);
+      }
+
+      async function saveSiteConfig(site) {
+        const input = document.getElementById(`input-${site.id}`);
+        const btn = document.getElementById(`save-${site.id}`);
+        const { display, digits } = formatDisplayNumber(input.value);
+
+        if (digits.length < 7) {
+          setStatus(site.id, "err", "Please enter a valid WhatsApp number (e.g. +1 639 952 6844).");
+          return false;
+        }
+
+        input.value = display;
+        updatePreview(site.id);
+        btn.disabled = true;
+        setStatus(site.id, "info", "Updating...");
+
+        try {
+          const res = await fetch("/api/update-number", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              authHash: sessionStorage.getItem(AUTH_KEY) || "",
+              repo: site.repo,
+              siteName: site.siteName,
+              whatsappDisplay: display,
+              whatsappDigits: digits,
+            }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            throw new Error(data.error || `Update failed (${res.status})`);
+          }
+          document.getElementById(`badge-${site.id}`).textContent = "Updated";
+          document.getElementById(`badge-${site.id}`).className = "badge ok";
+          setStatus(site.id, "ok", `Updated to ${display}! Live in ~15–20 seconds.`);
+          return true;
+        } catch (err) {
+          setStatus(site.id, "err", err.message);
+          return false;
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      SITES.forEach((site) => {
+        const input = document.getElementById(`input-${site.id}`);
+        input.addEventListener("input", () => {
+          updatePreview(site.id);
+          clearStatus(site.id);
+        });
+        document.getElementById(`save-${site.id}`).addEventListener("click", () => saveSiteConfig(site));
+      });
+
+      document.getElementById("reloadBothBtn").addEventListener("click", () => {
+        SITES.forEach((s) => {
+          clearStatus(s.id);
+          loadSiteConfig(s);
+        });
+      });
+
+      document.getElementById("saveBothBtn").addEventListener("click", async () => {
+        const btn = document.getElementById("saveBothBtn");
+        btn.disabled = true;
+        for (const site of SITES) {
+          await saveSiteConfig(site);
+        }
+        btn.disabled = false;
+      });
+
+      if (sessionStorage.getItem(AUTH_KEY) === AUTH_HASH) {
+        unlockAdmin();
+      }
+    </script>
+  </body>
+</html>
