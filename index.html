@@ -12,7 +12,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23164A32' stroke='%23D4AF37' stroke-width='3'/%3E%3Cpath d='M22 42c0-11 8-20 20-20-2 12-9 20-20 20z' fill='%234CAF50'/%3E%3Cpath d='M20 34c-4-5-3-12 2-16 4 4 6 10 3 16z' fill='%23D4AF37'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23164A32' stroke='%23D4AF37' stroke-width='3'/%3E%3Crect x='14' y='18' width='12' height='28' rx='3' fill='%23009246'/%3E%3Crect x='26' y='18' width='12' height='28' fill='%23FFFFFF'/%3E%3Crect x='38' y='18' width='12' height='28' rx='3' fill='%23CE2B37'/%3E%3Crect x='14' y='18' width='36' height='28' rx='4' fill='none' stroke='%23D4AF37' stroke-width='2.5'/%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -65,13 +65,20 @@
           <a href="#home" class="brand" aria-label="Eden Food Company Home">
             <span class="brand-emblem" aria-hidden="true">
               <svg viewBox="0 0 64 64" width="46" height="46" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <clipPath id="itCrestNav">
+                    <path d="M16 18C16 16.3 17.3 15 19 15H45C46.7 15 48 16.3 48 18V33C48 42.5 41.2 48.2 32 51C22.8 48.2 16 42.5 16 33V18Z" />
+                  </clipPath>
+                </defs>
                 <circle cx="32" cy="32" r="29" fill="#164A32" stroke="#D4AF37" stroke-width="2.8" />
-                <circle cx="32" cy="32" r="24" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
-                <path d="M20 44C20 30 29 19 45 19C43 34 34 44 20 44Z" fill="#4CAF50" />
-                <path d="M20 44C26 36 35 28 45 19" stroke="#164A32" stroke-width="2" stroke-linecap="round" />
-                <path d="M18 33C14 27 16 19 22 15C26 20 27 27 23 33C21 35 19 35 18 33Z" fill="#81C784" />
-                <path d="M35 45V34L41 30L47 34V45H35Z" fill="#D4AF37" />
-                <rect x="39" y="38" width="4" height="7" rx="1" fill="#164A32" />
+                <circle cx="32" cy="32" r="24.5" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
+                <g clip-path="url(#itCrestNav)">
+                  <rect x="16" y="15" width="10.7" height="36" fill="#009246" />
+                  <rect x="26.7" y="15" width="10.6" height="36" fill="#FFFFFF" />
+                  <rect x="37.3" y="15" width="10.7" height="36" fill="#CE2B37" />
+                </g>
+                <path d="M16 18C16 16.3 17.3 15 19 15H45C46.7 15 48 16.3 48 18V33C48 42.5 41.2 48.2 32 51C22.8 48.2 16 42.5 16 33V18Z" stroke="#D4AF37" stroke-width="2.2" />
+                <path d="M23 35H41V38H23V35ZM25 27H28V35H25V27ZM30.5 27H33.5V35H30.5V27ZM36 27H39V35H36V27ZM22 26L32 21L42 26H22Z" fill="#164A32" fill-opacity="0.92" stroke="#D4AF37" stroke-width="0.9" stroke-linejoin="round" />
               </svg>
             </span>
             <span class="brand-text">
@@ -662,11 +669,20 @@
           <div class="footer-col">
             <div class="footer-logo-row">
               <svg viewBox="0 0 64 64" width="44" height="44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <clipPath id="itCrestFooter">
+                    <path d="M16 18C16 16.3 17.3 15 19 15H45C46.7 15 48 16.3 48 18V33C48 42.5 41.2 48.2 32 51C22.8 48.2 16 42.5 16 33V18Z" />
+                  </clipPath>
+                </defs>
                 <circle cx="32" cy="32" r="29" fill="#164A32" stroke="#D4AF37" stroke-width="2.8" />
-                <path d="M20 44C20 30 29 19 45 19C43 34 34 44 20 44Z" fill="#4CAF50" />
-                <path d="M18 33C14 27 16 19 22 15C26 20 27 27 23 33C21 35 19 35 18 33Z" fill="#81C784" />
-                <path d="M35 45V34L41 30L47 34V45H35Z" fill="#D4AF37" />
-                <rect x="39" y="38" width="4" height="7" rx="1" fill="#164A32" />
+                <circle cx="32" cy="32" r="24.5" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" />
+                <g clip-path="url(#itCrestFooter)">
+                  <rect x="16" y="15" width="10.7" height="36" fill="#009246" />
+                  <rect x="26.7" y="15" width="10.6" height="36" fill="#FFFFFF" />
+                  <rect x="37.3" y="15" width="10.7" height="36" fill="#CE2B37" />
+                </g>
+                <path d="M16 18C16 16.3 17.3 15 19 15H45C46.7 15 48 16.3 48 18V33C48 42.5 41.2 48.2 32 51C22.8 48.2 16 42.5 16 33V18Z" stroke="#D4AF37" stroke-width="2.2" />
+                <path d="M23 35H41V38H23V35ZM25 27H28V35H25V27ZM30.5 27H33.5V35H30.5V27ZM36 27H39V35H36V27ZM22 26L32 21L42 26H22Z" fill="#164A32" fill-opacity="0.92" stroke="#D4AF37" stroke-width="0.9" stroke-linejoin="round" />
               </svg>
               <div>
                 <div class="brand-title">EDEN FOOD COMPANY</div>
