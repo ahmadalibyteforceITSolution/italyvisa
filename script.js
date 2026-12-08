@@ -75,36 +75,36 @@ const ALLOWED_EXTENSIONS = [
 ];
 
 const showcaseData = {
-  canada: {
-    image: "images/CA.jpg",
+  italy: {
+    image: "images/IT.jpg",
     badge: "Now Recruiting",
-    label: "CANADA",
-    title: "Work Visa Opportunities in Canada",
+    label: "ITALY",
+    title: "Work Visa Opportunities in Italy",
     sub: "Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    countryValue: "Canada",
+    countryValue: "Italy",
     jobValue: "",
   },
   packing: {
     image: "images/canada-packing.jpg",
     badge: "High Demand",
-    label: "CANADA • FOOD PACKING",
+    label: "ITALY • FOOD PACKING",
     title: "Food Packing & Warehouse Staff",
-    sub: "Modern packaging lines, sorting & logistics • CAD $3,000 / mo + Free Air Ticket.",
-    countryValue: "Canada",
+    sub: "Modern packaging lines, sorting & logistics • EUR €3,000 / mo + Free Air Ticket.",
+    countryValue: "Italy",
     jobValue: "Food Packing",
   },
   labour: {
     image: "images/canada-labour.jpg",
     badge: "Urgent Hiring",
-    label: "CANADA • SKILLED LABOUR",
-    title: "Skilled & General Labour in Canada",
+    label: "ITALY • SKILLED LABOUR",
+    title: "Skilled & General Labour in Italy",
     sub: "Drivers, Painters, Plumbers, Operators, Security Guards & Agriculture roles.",
-    countryValue: "Canada",
+    countryValue: "Italy",
     jobValue: "Operator",
   },
 };
 
-let activeShowcaseKey = "canada";
+let activeShowcaseKey = "italy";
 
 const tabButtons = document.querySelectorAll(".tab-btn");
 const showcaseImg = document.getElementById("showcaseImg");
@@ -212,7 +212,7 @@ if (heroSlides.length > 1) {
   startSlider();
 }
 
-// Hero Country Showcase (Canada)
+// Hero Country Showcase (Italy)
 tabButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     const key = btn.dataset.tab;
@@ -236,17 +236,17 @@ tabButtons.forEach((btn) => {
 });
 
 const countryPanelData = {
-  Canada: {
-    tag: "CANADA WORK VISA",
-    heading: "Canada Employment & Visa Processing",
-    desc: "Employer-supported Canadian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "CAD $3,000 / mo",
+  Italy: {
+    tag: "ITALY WORK VISA",
+    heading: "Italy Employment & Visa Processing",
+    desc: "Employer-supported Italian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
+    salary: "EUR €3,000 / mo",
     embassyFee: "$450",
     selectionFee: "$500",
   },
 };
 
-let activeCountry = "Canada";
+let activeCountry = "Italy";
 
 const countryTabs = document.querySelectorAll("[data-country-tab]");
 const formCountryTabs = document.querySelectorAll("[data-form-country]");
@@ -305,7 +305,7 @@ countrySelect.addEventListener("change", () => {
 });
 
 showcaseUploadBtn.addEventListener("click", () => {
-  const current = showcaseData[activeShowcaseKey] || showcaseData.canada;
+  const current = showcaseData[activeShowcaseKey] || showcaseData.italy;
   syncActiveCountry(current.countryValue);
   if (current.jobValue) {
     jobCategorySelect.value = current.jobValue;
@@ -550,7 +550,7 @@ uploadForm.addEventListener("submit", async (e) => {
     }
   }
 
-  const info = countryPanelData[country] || countryPanelData.Canada;
+  const info = countryPanelData[country] || countryPanelData.Italy;
   refIdEl.textContent = refId;
 
   const docsHtml = attachedFiles
