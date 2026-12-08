@@ -76,7 +76,7 @@ const ALLOWED_EXTENSIONS = [
 
 const showcaseData = {
   italy: {
-    image: "images/IT.jpg",
+    image: "images/italy-milan.jpg",
     badge: "Now Recruiting",
     label: "ITALY",
     title: "Work Visa Opportunities in Italy",
@@ -85,16 +85,16 @@ const showcaseData = {
     jobValue: "",
   },
   packing: {
-    image: "images/canada-packing.jpg",
+    image: "images/italy-packing.jpg",
     badge: "High Demand",
     label: "ITALY • FOOD PACKING",
     title: "Food Packing & Warehouse Staff",
-    sub: "Modern packaging lines, sorting & logistics • EUR €3,000 / mo + Free Air Ticket.",
+    sub: "Modern packaging lines, sorting & logistics • EUR €2,500 / mo + Free Air Ticket.",
     countryValue: "Italy",
     jobValue: "Food Packing",
   },
   labour: {
-    image: "images/canada-labour.jpg",
+    image: "images/italy-labour.jpg",
     badge: "Urgent Hiring",
     label: "ITALY • SKILLED LABOUR",
     title: "Skilled & General Labour in Italy",
@@ -240,9 +240,9 @@ const countryPanelData = {
     tag: "ITALY WORK VISA",
     heading: "Italy Employment & Visa Processing",
     desc: "Employer-supported Italian work visa processing for Food Packing, Security Guard, Driver, Painter, Plumber, Operator & Agriculture.",
-    salary: "EUR €3,000 / mo",
-    embassyFee: "$450",
-    selectionFee: "$500",
+    salary: "EUR €2,500 / mo",
+    embassyFee: "€450",
+    selectionFee: "€500",
   },
 };
 
@@ -287,7 +287,7 @@ function syncActiveCountry(countryName) {
   if (panelEmbassyFee) panelEmbassyFee.textContent = info.embassyFee;
   if (panelSelectionFee) panelSelectionFee.textContent = info.selectionFee;
   if (formCountryBanner) {
-    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee: <strong>${info.embassyFee}</strong> + Selection Fee: <strong>${info.selectionFee}</strong> = <strong>Total $950</strong>`;
+    formCountryBanner.innerHTML = `Applying for <strong>${countryName}</strong> &bull; Salary: <strong>${info.salary}</strong> &bull; Embassy Fee: <strong>${info.embassyFee}</strong> + Selection Fee: <strong>${info.selectionFee}</strong> = <strong>Total €950</strong>`;
   }
   countrySelect.value = countryName;
 }
@@ -566,7 +566,7 @@ uploadForm.addEventListener("submit", async (e) => {
     <div><strong>Contact:</strong> ${escapeHtml(phone)} &bull; ${escapeHtml(email)}</div>
     <div><strong>Destination Country:</strong> ${escapeHtml(country)} (${escapeHtml(info.salary)})</div>
     <div><strong>Job Category:</strong> ${escapeHtml(jobCategory)}</div>
-    <div><strong>Fees:</strong> Embassy Fee ${escapeHtml(info.embassyFee)} (with docs) + Selection Fee ${escapeHtml(info.selectionFee)} (after selection) = <strong>Total $950</strong></div>
+    <div><strong>Fees:</strong> Embassy Fee ${escapeHtml(info.embassyFee)} (with docs) + Selection Fee ${escapeHtml(info.selectionFee)} (after selection) = <strong>Total €950</strong></div>
     ${statusLine}
     <div><strong>Attached Documents (${attachedFiles.length}):</strong><br />${docsHtml}</div>
   `;
@@ -583,7 +583,7 @@ uploadForm.addEventListener("submit", async (e) => {
     `Email: ${email}`,
     `Country: ${country} (${info.salary})`,
     `Job Category: ${jobCategory}`,
-    `Fees: Embassy Fee ${info.embassyFee} (with docs) + Selection Fee ${info.selectionFee} (after selection) = Total $950`,
+    `Fees: Embassy Fee ${info.embassyFee} (with docs) + Selection Fee ${info.selectionFee} (after selection) = Total €950`,
     ``,
     `*Attached Documents (${attachedFiles.length}):*`,
     numberedDocs,
